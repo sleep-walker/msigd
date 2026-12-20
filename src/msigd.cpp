@@ -70,6 +70,7 @@ enum series_t
 	MAG251RX       = 0x00080000,
 	MAG274QRX      = 0x00100000, // enable in master once feedback received
 	MD272QP        = 0x00200000, // enable in master once feedback received
+	MAG322UPF      = 0x00400000, // issue #80
 	QUERYONLY      = 0x01000000,
 	UNKNOWN        = 0x02000000,
 
@@ -83,7 +84,7 @@ enum series_t
 	HAS_LED_SETTING = MAG321CURV | MAG321QR | MAG321CQR | MAG272CQR | MAG272QR | MAG271CQR
 		| MAG241CR | MAG271CR | MAG274GRP | MAG274GRP | MPG273CQR | MPG341CQR | MAG251RX | MAG274QRX,
 
-	ALL     = MAG | PS341WU | MPG | QUERYONLY | MAG321QR | MPG27CQ | MAG251RX | MAG274QRX | MD272QP,
+	ALL     = MAG | PS341WU | MPG | QUERYONLY | MAG321QR | MPG27CQ | MAG251RX | MAG274QRX | MD272QP | MAG322UPF,
 };
 
 static series_t operator | (series_t a, series_t b)
@@ -150,6 +151,7 @@ static std::vector<identity_t> known_models =
 	{ PS341WU,           "00?", "V06", "PS341WU", LT_NONE },
 	{ MAG274QRX,         "00|", "V43", "MAG274QRX", LT_MYSTIC_OPTIX, true },
 	{ MD272QP,           "00\x85", "V51", "MD272QP", LT_NONE },                    // MAG274QRF-QD FW.011
+	{ MAG322UPF,         "00\x98", "V20", "MAG322UPF", LT_NONE },                  // MAG 322UPF - issue #80, no RGB/Mystic Light
 };
 
 enum encoding_t
